@@ -1,0 +1,51 @@
+title = "Qualité des données clients et commandes"
+
+[datasets.clients]
+path = "clients.csv"
+min_rows = 10
+
+[datasets.clients.columns.client_id]
+not_null = true
+unique = true
+type = "int"
+
+[datasets.clients.columns.nom]
+not_null = true
+max_length = 60
+
+[datasets.clients.columns.email]
+type = "email"
+not_null = true
+severity = "warning"          # un email manquant n'empêche pas de facturer
+
+[datasets.clients.columns.code_postal]
+pattern = '\d{5}'
+
+[datasets.clients.columns.date_inscription]
+type = "date"
+not_future = true
+
+[datasets.clients.columns.segment]
+allowed = ["standard", "premium"]
+
+[datasets.commandes]
+path = "commandes.csv"
+delimiter = ";"
+unique_together = [["commande_id", "client_id"]]
+
+[datasets.commandes.columns.commande_id]
+pattern = 'C-\d{4}'
+unique = true
+
+[datasets.commandes.columns.client_id]
+not_null = true
+references = "clients.client_id"   # intégrité référentielle entre les deux fichiers
+
+[datasets.commandes.columns.montant]
+not_null = true
+type = "float"
+min = 0
+max = 5000
+
+[datasets.commandes.columns.statut]
+allowed = ["en_cours", "expediee", "livree", "remboursee"]

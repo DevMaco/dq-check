@@ -1,0 +1,13 @@
+client_id,nom,email,code_postal,date_inscription,segment
+1001,Martin,c.martin@example.com,75011,2024-02-14,premium
+1002,Bernard,l.bernard@example.com,69002,2024-03-01,standard
+1003,Dubois,dubois.example.com,33000,2024-03-09,standard
+1004,Thomas,a.thomas@example.com,59000,2024-04-22,premium
+1005,Robert,,13008,2024-05-03,standard
+1006,Richard,m.richard@example.com,3100,2024-05-17,standard
+1007,Petit,s.petit@example.com,44000,2031-01-01,standard
+1008,Durand,j.durand@example.com,67000,2024-06-30,vip
+1009,Leroy,p.leroy@example.com,75008,2024-07-12,premium
+1010,Moreau,e.moreau@example.com,92100,2024-08-05,standard
+1010,Moreau,e.moreau@example.com,92100,2024-08-05,standard
+1012,Simon,c.simon@example.com,93200,2024-09-19,standard
