@@ -52,7 +52,7 @@ def to_html(results: list[CheckResult], title: str = "Rapport qualité des donn�
         status = "ok" if r.passed else r.severity
         label = {"ok": "OK", "error": "Erreur", "warning": "Avertissement"}[status]
         examples = "".join(
-            f"<li>ligne {f.row} · <code>{html.escape(f.value) or "(vide)"}</code> · {html.escape(f.reason)}</li>"
+            f"<li>ligne {f.row} · <code>{html.escape(f.value) or '(vide)'}</code> · {html.escape(f.reason)}</li>"
             for f in r.failures[:MAX_EXAMPLES])
         more = len(r.failures) - MAX_EXAMPLES
         if more > 0:
